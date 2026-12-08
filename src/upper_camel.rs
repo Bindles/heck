@@ -86,4 +86,12 @@ mod tests {
     t!(test8: "this-contains_ ALLKinds OfWord_Boundaries" => "ThisContainsAllKindsOfWordBoundaries");
     t!(test9: "XΣXΣ baﬄe" => "XσxςBaﬄe");
     t!(test10: "XMLHttpRequest" => "XmlHttpRequest");
+
+    // Digits stay attached to the current word. This is the long-standing
+    // default; #58 requests a change, while #18 discusses an opt-in API.
+    #[test]
+    fn numbers_do_not_start_a_new_word() {
+        assert_eq!("v1alpha1".to_upper_camel_case(), "V1alpha1");
+        assert_eq!("v1alpha1".to_pascal_case(), "V1alpha1");
+    }
 }
